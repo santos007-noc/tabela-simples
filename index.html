@@ -1,76 +1,85 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>Controle de Chamados</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pergunta Especial</title>
 
 <style>
+    body{
+        margin:0;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:#ffdde1;
+        font-family:Arial, sans-serif;
+        overflow:hidden;
+    }
 
-body{
-    margin:0;
-    font-family: Arial, sans-serif;
-    background:#e5e7eb;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-}
+    .container{
+        text-align:center;
+    }
 
-.card{
-    background:white;
-    width:350px;
-    padding:50px 30px;
-    border-radius:12px;
-    text-align:center;
-    box-shadow:0 4px 15px rgba(0,0,0,0.1);
-}
+    h1{
+        color:#333;
+        margin-bottom:30px;
+    }
 
-.icon{
-    width:120px;
-    margin-bottom:15px;
-}
+    button{
+        padding:12px 25px;
+        font-size:18px;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+    }
 
-h1{
-    font-size:18px;
-    letter-spacing:2px;
-    color:#444;
-    margin-bottom:30px;
-}
+    #sim{
+        background:#4CAF50;
+        color:white;
+        margin-right:10px;
+    }
 
-.status{
-    font-size:22px;
-    color:#374151;
-    margin-bottom:15px;
-}
-
-.linha{
-    width:60px;
-    height:4px;
-    background:#10b981;
-    margin:auto;
-    border-radius:5px;
-}
-
+    #nao{
+        background:#f44336;
+        color:white;
+        position:absolute;
+    }
 </style>
-</head>
 
+</head>
 <body>
 
-<div class="card">
+<div class="container">
+    <h1>Você prefere o quê dia 12? ❤️</h1>
 
-<img src="image.png" class="icon">
+```
+<button id="sim" onclick="alert('Sabia que você escolheria Prikito! 😍')">
+    Prikito
+</button>
 
-<h1>CONTROLE DE CHAMADOS</h1>
+<button id="nao">
+    Nada
+</button>
+```
 
-<div class="status">
-Sistema de Consertos de Imóveis
-<br><br>
-Em desenvolvimento
 </div>
 
-<div class="linha"></div>
+<script>
+const botaoNao = document.getElementById("nao");
 
-</div>
+botaoNao.addEventListener("mouseover", () => {
+    const largura = window.innerWidth - botaoNao.offsetWidth;
+    const altura = window.innerHeight - botaoNao.offsetHeight;
+
+    const x = Math.random() * largura;
+    const y = Math.random() * altura;
+
+    botaoNao.style.left = x + "px";
+    botaoNao.style.top = y + "px";
+});
+</script>
 
 </body>
 </html>
